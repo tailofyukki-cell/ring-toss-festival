@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🎪 わなげ祭り！</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- タイトル画面 -->
+  <div id="title-screen" class="screen active">
+    <div class="title-bg">
+      <div class="lanterns">
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+      </div>
+      <div class="title-content">
+        <h1 class="game-title">
+          <span class="title-line1">🎪 わなげ</span>
+          <span class="title-line2">まつり！</span>
+        </h1>
+        <div class="title-decoration">🎯 ✨ 🎯</div>
+        <div class="how-to-play">
+          <h3>🎮 あそびかた</h3>
+          <p>輪をドラッグして引っ張り、<br>離すと輪が飛んでいくよ！</p>
+          <p>的に入れて高得点をねらおう！</p>
+          <div class="score-guide">
+            <span class="guide-item">🔴 大きい的：<strong>1点</strong></span>
+            <span class="guide-item">🟡 中くらい：<strong>3点</strong></span>
+            <span class="guide-item">🔵 小さい的：<strong>5点</strong></span>
+            <span class="guide-item">⭐ 星の的：<strong>10点</strong></span>
+          </div>
+        </div>
+        <button id="start-btn" class="btn-primary">🎪 スタート！</button>
+        <div class="high-score-display" id="title-high-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="game-screen" class="screen">
+    <div class="game-hud">
+      <div class="hud-item">
+        <span class="hud-label">スコア</span>
+        <span class="hud-value" id="score-display">0</span>
+      </div>
+      <div class="hud-item hud-center">
+        <span class="hud-label">のこり</span>
+        <span class="hud-value" id="throws-display">8</span>
+        <span class="hud-label">回</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">ハイスコア</span>
+        <span class="hud-value" id="high-score-display">0</span>
+      </div>
+    </div>
+    <canvas id="game-canvas"></canvas>
+    <div id="guide-hint" class="guide-hint">
+      👇 輪をドラッグして引っ張り、離すと投げる！
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-screen" class="screen">
+    <div class="result-bg">
+      <div class="lanterns">
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+        <span class="lantern">🏮</span>
+      </div>
+      <div class="result-content">
+        <h2 class="result-title" id="result-title">ゲームおわり！</h2>
+        <div class="result-score-box">
+          <div class="result-label">さいしゅうスコア</div>
+          <div class="result-score" id="final-score">0</div>
+          <div class="result-label">てん</div>
+        </div>
+        <div class="result-comment" id="result-comment">よくがんばった！</div>
+        <div class="result-high-score" id="result-high-score"></div>
+        <div class="result-buttons">
+          <button id="retry-btn" class="btn-primary">🔄 もういちど！</button>
+          <button id="title-btn" class="btn-secondary">🏠 タイトルへ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スコアポップアップ -->
+  <div id="score-popup" class="score-popup"></div>
+
+  <!-- 紙吹雪コンテナ -->
+  <div id="confetti-container"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
